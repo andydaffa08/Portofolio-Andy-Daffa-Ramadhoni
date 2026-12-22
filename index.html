@@ -2,427 +2,445 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portofolio | Web · Mobile · Video</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#14101f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Portofolio interaktif Andy Daffa Ramadhoni — jelajahi desa, kunjungi setiap bangunan untuk melihat skill, project, dan pengalaman.">
+  <title>Desa Portofolio | Andy Daffa UI/UX · Web · Mobile · Video</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
 
-  <!-- AOS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
+  <!-- GLightbox (galeri gambar & video) -->
   <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
 
-  
   <!-- CSS Utama -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ========== NAVIGASI ========== -->
-  <nav id="navbar">
-    <div class="container nav-container">
-      <a href="#hero" class="logo">Andy <span>Daffa </span></a>
-      <ul class="nav-links">
-        <li><a href="#hero" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">Tentang</a></li>
-        <li><a href="#skills" class="nav-link">Skill</a></li>
-        <li><a href="#portfolio" class="nav-link">Project</a></li>
-        <li><a href="#experience" class="nav-link">Pengalaman</a></li>
-        <li><a href="#contact" class="nav-link">Kontak</a></li>
-      </ul>
-      <button class="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
 
-  <!-- ========== 1. HERO ========== -->
-  <section id="hero">
-    <div class="container hero-content" data-aos="fade-up">
+  <!-- ========== DUNIA GAME ========== -->
+  <canvas id="game" aria-label="Peta desa portofolio"></canvas>
+  <div class="vignette"></div>
+
+  <!-- ========== HUD ========== -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hud-chip">
+        <span class="brand-name">DESA PORTOFOLIO</span>
+        <span class="progress"><span id="stars"></span> <span id="progressText">0/5</span></span>
+      </div>
+      <canvas id="minimap" width="150" height="100" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="hud-right">
+      <button id="menuBtn" class="hud-btn" aria-expanded="false" aria-controls="menu">📍 Lokasi</button>
+      <ul id="menu" class="menu" hidden>
+        <li><button data-place="about">🏠 Tentang Saya</button></li>
+        <li><button data-place="skills">🔧 Skill &amp; Alat</button></li>
+        <li><button data-place="portfolio">🖼️ Galeri Project</button></li>
+        <li><button data-place="experience">🏥 Pengalaman </button></li>
+        <li><button data-place="contact">📮 Hubungi Saya</button></li>
+        <li><a href="images/CV_Andy%20Daffa%20Ramadhoni.pdf" download>📥 Download CV</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <p id="hint" class="hint hidden">WASD / Panah = jalan &nbsp;·&nbsp; Shift = lari &nbsp;·&nbsp; E = masuk</p>
+
+  <button id="prompt" class="prompt" hidden>
+    <kbd>E</kbd> <span id="promptText">Masuk</span>
+  </button>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <!-- Kontrol sentuh -->
+  <div id="joystick" class="joystick hidden" aria-hidden="true"><div class="knob"></div></div>
+  <button id="actBtn" class="act-btn hidden" aria-label="Masuk bangunan">A</button>
+
+  <!-- ========== INTRO / HERO ========== -->
+  <section id="intro" class="intro">
+    <div class="intro-card">
       <p class="hero-greeting">Halo, saya</p>
       <h1 class="hero-name">Andy Daffa Ramadhoni</h1>
-      <h2 class="hero-title">Web <span class="slash">·</span> Mobile <span class="slash">·</span> Video</h2>
+      <h2 class="hero-title">UI/UX Design <span class="slash">·</span> Web <span class="slash">·</span> Mobile <span class="slash">·</span> Video</h2>
       <p class="hero-tagline">
-        Profesional IT bersertifikasi BNSP. Berfokus pada desain antarmuka dan sistem yang efisien, intuitif, dan siap implementasi.
+        Lulusan S1 Teknologi Informasi yang berminat di bidang UI/UX, web, mobile, dan video.
+      </p>
+      <p class="intro-sub">Selamat datang di desa portofolio saya. Jalan-jalan dan kunjungi setiap bangunan untuk mengenal saya lebih jauh.</p>
       <div class="hero-buttons">
-        <a href="#portfolio" class="btn btn-primary">🔥 Lihat Project</a>
-        <a href="images\CV_Andy Daffa Ramadhoni.pdf" download class="btn btn-outline">📥 Download CV</a>
+        <button id="startBtn" class="btn btn-primary">▶ Mulai Jelajah</button>
+        <a href="images/CV_Andy%20Daffa%20Ramadhoni.pdf" download class="btn btn-outline">📥 Download CV</a>
       </div>
+      <p class="intro-touch">Geser <b>joystick</b> di kiri bawah untuk berjalan, ketuk tombol <b>A</b> untuk masuk bangunan.</p>
+      <p class="intro-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau panah untuk berjalan · <kbd>E</kbd> untuk masuk bangunan</p>
     </div>
   </section>
 
-  <!-- ========== 2. ABOUT ME ========== -->
-  <section id="about">
-    <div class="container" data-aos="fade-up">
-      <h2 class="section-title">Tentang <span>Saya</span></h2>
-      <div class="about-grid">
-        <div class="about-img">
-          <img src="images\pas_foto.jpg" alt="Foto Profil">
-        </div>
-        <div class="about-text">
-          <p>
-            Saya adalah seorang IT profesional yang berfokus pada UI/UX Design, analisis sistem, dan pengembangan web. Berawal dari ketertarikan mendalam terhadap teknologi digital, saya terus berkembang untuk menghadirkan solusi yang tidak hanya terlihat baik, tapi benar-benar bekerja dengan baik.
-          </p>
-          <p>
-            Saya percaya bahwa desain yang kuat lahir dari pemahaman sistem yang solid. Setiap proyek saya dekati dengan pola pikir analitis & berorientasi solusi, namun tetap mengutamakan pengalaman yang nyaman bagi pengguna.
-          </p>
+  <!-- ========== PANEL KONTEN (dibuka saat masuk bangunan) ========== -->
+  <div class="panel-overlay" id="panelOverlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+      <div class="panel-head">
+        <h2 id="panelTitle"></h2>
+        <button class="panel-close" id="panelClose" aria-label="Tutup">✕</button>
+      </div>
 
-          <!-- Nilai kerja (value-item) -->
-          <div class="about-values">
-            <div class="value-item">🎯 Disiplin</div>
-            <div class="value-item">💡 Kreatif</div>
-            <div class="value-item">🤝 Kolaboratif</div>
-            <div class="value-item">⚡ Cepat Beradaptasi</div>
+      <div class="panel-body" id="panelBody">
+
+        <!-- ===== 2. TENTANG ===== -->
+        <div class="place" data-place="about" hidden>
+          <div class="about-grid">
+            <div class="about-img">
+              <img src="images/pas_foto.jpg" alt="Foto Profil">
+            </div>
+            <div class="about-text">
+              <p>
+                Saya lulusan S1 Teknologi Informasi Universitas Muhammadiyah Yogyakarta yang berfokus pada UI/UX Design, analisis sistem, serta pengembangan web dan mobile. Saat magang di RS Mitra Paramedika, saya merancang antarmuka dan prototipe interaktif menu radiologi pada SIMRS menggunakan Figma.
+              </p>
+              <p>
+                Saya juga mengembangkan aplikasi kasir berbasis Flutter dan website AI CV Analyzer dengan Next.js, serta memproduksi konten video pendek sebagai Part Time Clipper di Motion Klip. Saya terbiasa bekerja secara teliti, terstruktur, dan analitis untuk menghasilkan solusi yang nyaman digunakan.
+              </p>
+              <div class="about-values">
+                <div class="value-item">🎯 Disiplin</div>
+                <div class="value-item">💡 Kreatif</div>
+                <div class="value-item">🤝 Kolaboratif</div>
+                <div class="value-item">⚡ Cepat Beradaptasi</div>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- ===== 3. SKILL ===== -->
+        <div class="place" data-place="skills" hidden>
+          <div class="skills-grid">
+            <div class="skill-badge">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma">
+              <span>UI/UX Design (Figma)</span>
+            </div>
+            <div class="skill-badge">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/canva.svg" alt="Canva" class="icon-light">
+              <span>Canva</span>
+            </div>
+            <div class="skill-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.998 12L2 16c0 1.886 0 2.328.586 2.914S4.114 19.5 6 19.5h8c1.886 0 2.828 0 3.414-.586S18 17.886 18 16m-8.002-4l11.998-6M9.998 12L2 8c0-1.386 0-2.328.586-2.914S4.114 4.5 6 4.5h8c1.886 0 2.828 0 3.414.586S18 6.614 18 8m-8.002 4l11.998 6"/>
+              </svg>
+              <span>Capcut</span>
+            </div>
+            <div class="skill-badge">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+              <span>HTML5</span>
+            </div>
+            <div class="skill-badge">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+              <span>CSS3</span>
+            </div>
+            <div class="skill-badge">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+              <span>JavaScript</span>
+            </div>
+            <div class="skill-badge">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL">
+              <span>SQL</span>
+            </div>
+            <div class="skill-badge">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/microsoft.svg" alt="Microsoft Office" class="icon-light">
+              <span>Microsoft Office</span>
+            </div>
+            <div class="skill-badge skill-badge-emoji">
+              <span class="skill-icon">🧪</span>
+              <span>Software Testing &amp; QA</span>
+            </div>
+            <div class="skill-badge skill-badge-emoji">
+              <span class="skill-icon">📊</span>
+              <span>Data Analytics</span>
+            </div>
+            <div class="skill-badge skill-badge-emoji">
+              <span class="skill-icon">📋</span>
+              <span>Analisis Sistem &amp; Dokumentasi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 4. GALERI PROJECT ===== -->
+        <div class="place" data-place="portfolio" hidden>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="web">🌐 Web</button>
+            <button class="filter-btn" data-filter="mobile">📱 Mobile</button>
+            <button class="filter-btn" data-filter="UI/UX">🎨 UI/UX Design</button>
+            <button class="filter-btn" data-filter="video">🎥 Video</button>
+            <button class="filter-btn" data-filter="Clipper">🎬 Video Clipper</button>
+          </div>
+
+          <div class="portfolio-grid">
+
+            <a href="images/web/Screenshot2025-09-13201054.png"
+              class="portfolio-item project-trigger"
+              data-filter="web"
+              data-project="web1"
+              data-title="Website Informasi Agen Bus">
+              <img src="images/web/WebsiteBus.png" alt="Web 1">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Website Informasi Agen Bus</span>
+                <span class="overlay-desc">Website dengan informasi lokasi dan nomor telepon agen bus</span>
+              </div>
+            </a>
+            <a href="images/web/web02.png" class="portfolio-item-hidden" data-project="web1" style="display:none;"></a>
+            <a href="images/web/web01.png" class="portfolio-item-hidden" data-project="web1" style="display:none;"></a>
+            <a href="images/web/ssa.png" class="portfolio-item-hidden" data-project="web1" style="display:none;"></a>
+
+            <a href="images/web/Screenshot-2025-09-13-200957.png"
+              class="portfolio-item project-trigger"
+              data-filter="web"
+              data-project="web2"
+              data-title="Website &amp; Video Animasi Sejarah Dinasti Ayyubiyah">
+              <img src="images/web/WebsiteSKI.png" alt="Web 2">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Website &amp; Video Animasi Sejarah Dinasti Ayyubiyah</span>
+                <span class="overlay-desc">Website edukasi yang berisi video animasi sejarah dinasti Ayyubiyah</span>
+              </div>
+            </a>
+            <a href="images/web/web03.png" class="portfolio-item-hidden" data-project="web2" style="display:none;"></a>
+            <a href="images/web/web04.png" class="portfolio-item-hidden" data-project="web2" style="display:none;"></a>
+
+            <a href="images/web/w1.png"
+              class="portfolio-item project-trigger"
+              data-filter="web"
+              data-project="web3"
+              data-title="Web AI CV Analyzer">
+              <img src="images/web/aiWEB.png" alt="web 3">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Web AI CV Analyzer</span>
+                <span class="overlay-desc">Website yang bisa melakukan analisis otomatis terhadap curriculum vitae (CV) menggunakan teknologi kecerdasan buatan</span>
+              </div>
+            </a>
+            <a href="images/web/w2.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+            <a href="images/web/w3.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+            <a href="images/web/w4.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+            <a href="images/web/w5.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+            <a href="images/web/w6.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+            <a href="images/web/w7.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+            <a href="images/web/w8.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+            <a href="images/web/w9.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+            <a href="images/web/w10.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+            <a href="images/web/w11.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+            <a href="images/web/w12.png" class="portfolio-item-hidden" data-project="web3" style="display:none;"></a>
+
+            <a href="images/Design_Web/Pemeriksaan_Radiologi.png"
+              class="portfolio-item project-trigger"
+              data-filter="UI/UX"
+              data-project="UI/UX1"
+              data-title="Desain Web Halaman Radiologi untuk SIMRS">
+              <img src="images/Design_Web/ui_ux_web.png" alt="UI/UX 1">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Desain Web Halaman Radiologi untuk SIMRS</span>
+                <span class="overlay-desc">Desain UI/UX halaman radiologi untuk pemeriksaan radiologi rumah sakit</span>
+              </div>
+            </a>
+            <a href="images/Design_Web/Pemeriksaan_Radiologi_PermintaanRadiologi.png" class="portfolio-item-hidden" data-project="UI/UX1" style="display:none;"></a>
+            <a href="images/Design_Web/Pemeriksaan_Radiologi_AssesmenRadiologi_Assesmen_Pasien.png" class="portfolio-item-hidden" data-project="UI/UX1" style="display:none;"></a>
+            <a href="images/Design_Web/BMHP_Radiologi.png" class="portfolio-item-hidden" data-project="UI/UX1" style="display:none;"></a>
+
+            <a href="images/design_mobile/Home_page0.png"
+              class="portfolio-item project-trigger"
+              data-filter="UI/UX"
+              data-project="UI/UX2"
+              data-title="Desain Mobile App Catering">
+              <img src="images/design_mobile/Katering_commercant.png" alt="UI/UX 2">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Desain Mobile App Catering</span>
+                <span class="overlay-desc">Desain UI/UX untuk aplikasi mobile catering untuk wilayah Jabodetabek</span>
+              </div>
+            </a>
+            <a href="images/design_mobile/Frame2.png" class="portfolio-item-hidden" data-project="UI/UX2" style="display:none;"></a>
+            <a href="images/design_mobile/Detail_produk_dengan_tanggal_dipublish.png" class="portfolio-item-hidden" data-project="UI/UX2" style="display:none;"></a>
+            <a href="images/design_mobile/Akun.png" class="portfolio-item-hidden" data-project="UI/UX2" style="display:none;"></a>
+
+            <a href="images/mobile/b.jpeg"
+              class="portfolio-item project-trigger"
+              data-filter="mobile"
+              data-project="mobile1"
+              data-title="Aplikasi Kasir Mobile">
+              <img src="images/mobile/kasir.png" alt="mobile 1">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Aplikasi Kasir Mobile</span>
+                <span class="overlay-desc">Aplikasi point of sale (POS) mobile untuk toko sembako skala kecil yang bisa berjalan tanpa koneksi internet</span>
+              </div>
+            </a>
+            <a href="images/mobile/a.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/g.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/e.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/f.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/c.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/d.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/i.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/k.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/l.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/n.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/p.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/h.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/j.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/m.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/o.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/t.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/q.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/r.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/w.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/s.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/u.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/v.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/z1.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/x.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/y.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/z.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/z2.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+            <a href="images/mobile/z3.jpeg" class="portfolio-item-hidden" data-project="mobile1" style="display:none;"></a>
+
+            <a href="images/video/After_Movie_KKN_053_Dusun_Ngentak.mp4"
+              class="portfolio-item project-trigger"
+              data-filter="video"
+              data-project="video1"
+              data-type="video"
+              data-title="Video Aftermovie KKN 053">
+              <img src="images/video/thumbnail.jpg" alt="Video 1">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Video Aftermovie KKN 053</span>
+                <span class="overlay-desc">Video kegiatan KKN Kelompok 053 di Dusun Ngentak</span>
+              </div>
+            </a>
+
+            <a href="images/video/Sejarah.mp4"
+              class="portfolio-item project-trigger"
+              data-filter="video"
+              data-project="video2"
+              data-type="video"
+              data-title="Video Berdirinya Dinasti Ayyubiyah">
+              <img src="images/video/1.jpg" alt="Video 2">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Video Berdirinya Dinasti Ayyubiyah</span>
+                <span class="overlay-desc">Video tentang sejarah awal Dinasti Ayyubiyah</span>
+              </div>
+            </a>
+
+            <a href="images/video clipper/opah_baik.mp4"
+              class="portfolio-item project-trigger"
+              data-filter="Clipper"
+              data-project="clipper1"
+              data-type="video"
+              data-title="Video Clipper Windah X Motion Klip">
+              <img src="images/video clipper/6.png" alt="Clipper 1">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Video Clipper Windah X Motion Klip</span>
+                <span class="overlay-desc">Video Klip Windah Basudara Saat Memainkan Game Roblox</span>
+              </div>
+            </a>
+
+            <a href="images/video clipper/agak_laen.mp4"
+              class="portfolio-item project-trigger"
+              data-filter="Clipper"
+              data-project="clipper2"
+              data-type="video"
+              data-title="Video Clipper Windah X Motion Klip 2">
+              <img src="images/video clipper/7.png" alt="Clipper 2">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Video Clipper Windah X Motion Klip</span>
+                <span class="overlay-desc">Video Klip Windah Basudara Saat Memainkan Game Horror</span>
+              </div>
+            </a>
+
+             <a href="images/video clipper/orang_pertama_pake_parasut.mp4"
+              class="portfolio-item project-trigger"
+              data-filter="Clipper"
+              data-project="clipper3"
+              data-type="video"
+              data-title="Video Clipper Windah GTA VI X Motion Klip">
+              <img src="images/video clipper/8.png" alt="Clipper 3">
+              <div class="portfolio-overlay">
+                <span class="overlay-title">Video Clipper Windah GTA VI X Motion Klip</span>
+                <span class="overlay-desc">Video Klip Windah Basudara Saat Memainkan Game GTA VI</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- ===== 5. PENGALAMAN ===== -->
+        <section id="experience">
+          <div class="place" data-place="experience" data-aos="fade-up">
+            <div class="timeline">
+
+              <!-- Item 1 -->
+              <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <h3>Part Time Clipper (Remote)</h3>
+                  <span class="timeline-company">Motion Klip</span>
+                  <span class="timeline-date"> Agustus 2026 - Sekarang</span>
+                  <ul class="timeline-desc">
+                    <li>Memproduksi konten video vertikal kreatif (TikTok, YouTube Shorts) untuk mendukung campaign aktif yang bermitra dengan komunitas.</li>
+                    <li>Memilah dan memotong momen-momen terbaik dari materi video panjang untuk diubah menjadi tayangan pendek yang menarik perhatian penonton.</li>
+                    <li>Menggunakan aplikasi CapCut untuk menyusun teks video (subtitle), menyelaraskan audio, dan menambahkan efek visual guna memaksimalkan durasi tonton audiens.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <h3>UI/UX Designer Intern</h3>
+                  <span class="timeline-company">Rumah Sakit Mitra Paramedika</span>
+                  <span class="timeline-date">Juni 2023 - Agustus 2023</span>
+                  <ul class="timeline-desc">
+                    <li>Merancang antarmuka (UI) menu Radiologi pada SIMRS untuk mengoptimalkan pengelolaan data pasien dan operasional medis.</li>
+                    <li>Mengembangkan prototipe interaktif menggunakan Figma, mencakup fitur input dosis pemeriksaan, manajemen BMHP, dan ekspor hasil pemeriksaan.</li>
+                    <li>Menghasilkan design assets siap implementasi yang meningkatkan efisiensi dokter dan petugas radiologi dalam operasional harian.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        
+
+        <!-- ===== 6. KONTAK ===== -->
+        <div class="place" data-place="contact" hidden>
+          <div class="contact-info-only">
+            <a href="https://wa.me/62895801829187" class="contact-link" target="_blank" rel="noopener">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/whatsapp.svg" alt="WA">
+              <div class="contact-text">
+                <span class="contact-label">WhatsApp</span>
+                <span class="contact-detail">+62 895-8018-29187</span>
+              </div>
+            </a>
+            <a href="mailto:andy.daffa08@gmail.com" class="contact-link">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/gmail.svg" alt="Email">
+              <div class="contact-text">
+                <span class="contact-label">Email</span>
+                <span class="contact-detail">andy.daffa08@gmail.com</span>
+              </div>
+            </a>
+            <a href="https://linkedin.com/in/andy-daffa" class="contact-link" target="_blank" rel="noopener">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg" alt="LinkedIn">
+              <div class="contact-text">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-detail">Andy Daffa Ramadhoni</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
       </div>
     </div>
-  </section>
-
-  <!-- ========== 3. SKILLS ========== -->
-  <section id="skills">
-    <div class="container" data-aos="fade-up">
-      <h2 class="section-title">Skill <span>& Alat</span></h2>
-      <div class="skills-grid">
-
-        <!-- UI/UX Design (Figma) -->
-        <div class="skill-badge" data-aos="zoom-in" data-aos-delay="100">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma">
-          <span>UI/UX Design (Figma)</span>
-        </div>
-
-        <!-- Canva (URL benar) -->
-        <div class="skill-badge" data-aos="zoom-in" data-aos-delay="150">
-          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/canva.svg" alt="Canva" class="icon-light">
-          <span>Canva</span>
-        </div>
-
-        
-        <!-- Capcut -->
-        <div class="skill-badge" data-aos="zoom-in" data-aos-delay="200">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9.998 12L2 16c0 1.886 0 2.328.586 2.914S4.114 19.5 6 19.5h8c1.886 0 2.828 0 3.414-.586S18 17.886 18 16m-8.002-4l11.998-6M9.998 12L2 8c0-1.386 0-2.328.586-2.914S4.114 4.5 6 4.5h8c1.886 0 2.828 0 3.414.586S18 6.614 18 8m-8.002 4l11.998 6"/>
-          </svg>
-          <span>Capcut</span>
-        </div>
-
-        <!-- HTML5 -->
-        <div class="skill-badge" data-aos="zoom-in" data-aos-delay="250">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
-          <span>HTML5</span>
-        </div>
-
-        <!-- CSS3 -->
-        <div class="skill-badge" data-aos="zoom-in" data-aos-delay="300">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
-          <span>CSS3</span>
-        </div>
-
-        <!-- JavaScript -->
-        <div class="skill-badge" data-aos="zoom-in" data-aos-delay="350">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
-          <span>JavaScript</span>
-        </div>
-
-        <!-- SQL -->
-        <div class="skill-badge" data-aos="zoom-in" data-aos-delay="400">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL">
-          <span>SQL</span>
-        </div>
-
-        <!-- Microsoft Office (URL benar) -->
-        <div class="skill-badge" data-aos="zoom-in" data-aos-delay="450">
-          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/microsoft.svg" alt="Microsoft Office" class="icon-light">
-          <span>Microsoft Office</span>
-        </div>
-
-        <!-- Software Testing & QA -->
-        <div class="skill-badge skill-badge-emoji" data-aos="zoom-in" data-aos-delay="500">
-          <span class="skill-icon">🧪</span>
-          <span>Software Testing & QA</span>
-        </div>
-
-        <!-- Data Analytics -->
-        <div class="skill-badge skill-badge-emoji" data-aos="zoom-in" data-aos-delay="550">
-          <span class="skill-icon">📊</span>
-          <span>Data Analytics</span>
-        </div>
-
-        <!-- Analisis Sistem & Dokumentasi -->
-        <div class="skill-badge skill-badge-emoji" data-aos="zoom-in" data-aos-delay="600">
-          <span class="skill-icon">📋</span>
-          <span>Analisis Sistem & Dokumentasi</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 4. PORTFOLIO ========== -->
-  <section id="portfolio">
-    <div class="container" data-aos="fade-up">
-      <h2 class="section-title">Galeri <span>Project</span></h2>
-      <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">Semua</button>
-        <button class="filter-btn" data-filter="web">🌐 Web</button>
-        <button class="filter-btn" data-filter="mobile">📱 Mobile</button>
-        <button class="filter-btn" data-filter="UI/UX">🎨 UI/UX Design</button>
-        <button class="filter-btn" data-filter="video">🎬 Video</button>
-      </div>
-
-      <div class="portfolio-grid">
-      
-        <a href=images\web\Screenshot2025-09-13201054.png
-          class="portfolio-item project-trigger" 
-          data-filter="web" 
-          data-project="web1" 
-          data-title="Website Informasi Agen Bus">
-          <img src=images\web\WebsiteBus.png alt="Web 1">
-          <div class="portfolio-overlay">
-              <span class="overlay-title">Website Informasi Agen Bus</span>
-              <span class="overlay-desc">Website dengan informasi lokasi dan nomor telepon agen bus</span>
-          </div>    
-        </a>
-        
-        <a href=images\web\web02.png class="portfolio-item-hidden" data-project="web1"  style="display:none;"></a>
-        <a href=images\web\web01.png class="portfolio-item-hidden" data-project="web1"  style="display:none;"></a>
-        <a href=images\web\ssa.png class="portfolio-item-hidden" data-project="web1"  style="display:none;"></a>
-
-        
-        <a href=images\web\Screenshot-2025-09-13-200957.png
-          class="portfolio-item project-trigger" 
-          data-filter="web" 
-          data-project="web2" 
-          data-title="Website & Video Animasi Sejarah Dinasti Ayyubiyah">
-          <img src=images\web\WebsiteSKI.png alt="Web 2">
-           <div class="portfolio-overlay">
-              <span class="overlay-title">Website & Video Animasi Sejarah Dinasti Ayyubiyah </span>
-              <span class="overlay-desc">Website edukasi yang berisi video animasi sejarah dinasti Ayyubiyah</span>
-          </div>  
-        </a>
-        <a href=images\web\web03.png class="portfolio-item-hidden" data-project="web2"  style="display:none;"></a>
-        <a href=images\web\web04.png class="portfolio-item-hidden" data-project="web2" style="display:none;"></a>
-
-        
-        <a href=images\Design_Web\Pemeriksaan_Radiologi.png
-          class="portfolio-item project-trigger" 
-          data-filter="UI/UX"
-          data-project="UI/UX1" 
-          data-title="Desain Web Halaman Radiologi untuk SIMRS ">
-          <img src=images\Design_Web\ui_ux_web.png alt="UI/UX 1">
-          <div class="portfolio-overlay">
-              <span class="overlay-title">Desain Web Halaman Radiologi untuk SIMRS</span>
-              <span class="overlay-desc">Desain UI/UX halaman radiologi untuk pemeriksaan radiologi rumah sakit</span>
-          </div>    
-        </a>
-      
-        <a href=images\Design_Web\Pemeriksaan_Radiologi_PermintaanRadiologi.png class="portfolio-item-hidden" data-project="UI/UX1"  style="display:none;"></a>
-        <a href=images\Design_Web\Pemeriksaan_Radiologi_AssesmenRadiologi_Assesmen_Pasien.png class="portfolio-item-hidden" data-project="UI/UX1"  style="display:none;"></a>
-        <a href=images\Design_Web\BMHP_Radiologi.png class="portfolio-item-hidden" data-project="UI/UX1"  style="display:none;"></a>
-
-       
-        <a href=images\design_mobile\Home_page0.png
-          class="portfolio-item project-trigger" 
-          data-filter="UI/UX" 
-          data-project="UI/UX2" 
-          data-title="Desain Mobile App Catering ">
-          <img src=images\design_mobile\Katering_commercant.png alt="UI/UX 2">
-           <div class="portfolio-overlay">
-              <span class="overlay-title">Desain Mobile App Catering</span>
-              <span class="overlay-desc">Desain UI/UX untuk aplikasi mobile catering untk wilayah Jabodetabek</span>
-          </div>  
-        </a>
-        
-        <a href=images\design_mobile\Frame2.png class="portfolio-item-hidden" data-project="UI/UX2"  style="display:none;"></a>
-        <a href=images\design_mobile\Detail_produk_dengan_tanggal_dipublish.png class="portfolio-item-hidden" data-project="UI/UX2" style="display:none;"></a>
-        <a href=images\design_mobile\Akun.png class="portfolio-item-hidden" data-project="UI/UX2" style="display:none;"></a>
-
-        <a href=images\mobile\b.jpeg
-          class="portfolio-item project-trigger" 
-          data-filter="mobile"
-          data-project="mobile1"
-          data-title="Aplikasi Kasir Mobile">
-          <img src=images\mobile\kasir.png alt="mobile 1">
-          <div class="portfolio-overlay">
-              <span class="overlay-title">Aplikasi Kasir Mobile</span>
-              <span class="overlay-desc"> aplikasi point of sale (POS) mobile untuk toko sembako skala kecil yang bisa berjalan tanpa koneksi internet</span>
-          </div>    
-        </a>
-      
-        <a href=images\mobile\a.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\g.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\e.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\f.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\c.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\d.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\i.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\k.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\l.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\n.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\p.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\h.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\j.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\m.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\o.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\t.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\q.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\r.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\w.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\s.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\u.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\v.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\z1.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\x.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\y.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\z.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\z2.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-        <a href=images\mobile\z3.jpeg class="portfolio-item-hidden" data-project="mobile1"  style="display:none;"></a>
-
-
-        <a href=images\video\After_Movie_KKN_053_Dusun_Ngentak.mp4
-          class="portfolio-item project-trigger"
-          data-filter="video"
-          data-project="video1"
-          data-type="video"
-          data-title="Video Aftermovie KKN 053">
-          <img src=images\video\thumbnail.jpg alt="Video 1">
-          <div class="portfolio-overlay">
-            <span class="overlay-title">Video Aftermovie KKN 053</span>
-            <span class="overlay-desc">Video kegiatan KKN Kelompok 053 di Dusun Ngentak</span>
-          </div>
-        </a>
-
-        <a href=images\video\Sejarah.mp4
-          class="portfolio-item project-trigger"
-          data-filter="video"
-          data-project="video2"
-          data-type="video"
-          data-title="Video Berdirinya Dinasti Ayyubiyah">
-          <img src=images\video\1.jpg alt="Video 2">
-          <div class="portfolio-overlay">
-            <span class="overlay-title">Video Berdirinya Dinasti Ayyubiyah</span>
-            <span class="overlay-desc">Video tentang sejarah awal Dinasti Ayyubiyah</span>
-          </div>
-        </a>
-
-         <a href=images\web\w1.png
-          class="portfolio-item project-trigger" 
-          data-filter="web"
-          data-project="web3"
-          data-title="Web AI CV Analyzer">
-          <img src=images\web\aiWEB.png alt="web 3">
-          <div class="portfolio-overlay">
-              <span class="overlay-title">Web AI CV Analyzer</span>
-              <span class="overlay-desc"> Website yang bisa melakukan analisis otomatis terhadap curriculum vitae (CV) menggunakan teknologi kecerdasan buatan</span>
-          </div>    
-        </a>
-
-        <a href=images\web\w2.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-        <a href=images\web\w3.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-        <a href=images\web\w4.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-        <a href=images\web\w5.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-        <a href=images\web\w6.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-        <a href=images\web\w7.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-        <a href=images\web\w8.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-        <a href=images\web\w9.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-        <a href=images\web\w10.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-        <a href=images\web\w11.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-        <a href=images\web\w12.png class="portfolio-item-hidden" data-project="web3"  style="display:none;"></a>
-
-
-        
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 5. EXPERIENCE ========== -->
-  <section id="experience">
-    <div class="container" data-aos="fade-up">
-      <h2 class="section-title">Pengalaman <span>Kerja</span></h2>
-      <div class="timeline">
-       <div class="timeline-item" data-aos="fade-left">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <h3>UI/UX Designer Intern</h3>
-          <span class="timeline-company">Rumah Sakit Mitra Paramedika</span>
-          <span class="timeline-date">2023</span>
-          <ul class="timeline-desc">
-            <li>Merancang antarmuka (UI) menu Radiologi pada SIMRS untuk mengoptimalkan pengelolaan data pasien dan operasional medis. </li>
-            <li>Mengembangkan prototipe interaktif menggunakan Figma, mencakup fitur input dosis pemeriksaan, manajemen BMHP, dan ekspor hasil pemeriksaan. </li>
-            <li>Menghasilkan design assets siap implementasi yang meningkatkan efisiensi dokter dan petugas radiologi dalam operasional harian.</li>
-          </ul>
-        </div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 6. CONTACT ========== -->
-  <section id="contact">
-    <div class="container" data-aos="fade-up">
-      <h2 class="section-title">Hubungi <span>Saya</span></h2>
-      <div class="contact-info-only">
-        
-        <!-- WhatsApp -->
-        <a href="https://wa.me/62895801829187" class="contact-link" target="_blank">
-          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/whatsapp.svg" alt="WA">
-          <div class="contact-text">
-            <span class="contact-label">WhatsApp</span>
-            <span class="contact-detail">+62 895-8018-29187</span>
-          </div>
-        </a>
-
-        <!-- Email -->
-        <a href="mailto:andy.daffa08@gmail.com" class="contact-link">
-          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/gmail.svg" alt="Email">
-          <div class="contact-text">
-            <span class="contact-label">Email</span>
-            <span class="contact-detail">andy.daffa08@gmail.com</span>
-          </div>
-        </a>
-
-        <!-- LinkedIn -->
-        <a href="https://linkedin.com/in/andy-daffa" class="contact-link" target="_blank">
-          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg" alt="LinkedIn">
-          <div class="contact-text">
-            <span class="contact-label">LinkedIn</span>
-            <span class="contact-detail">Andy Daffa Ramadhoni</span>
-          </div>
-        </a>
-
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/daffari_s?igsh=MTJyamZvcWNhNWtxZw==" class="contact-link" target="_blank">
-          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram">
-          <div class="contact-text">
-            <span class="contact-label">Instagram</span>
-            <span class="contact-detail">@daffari_s</span>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== FOOTER ========== -->
-  <footer>
-    <div class="container">
-      <p>© 2026 Andy Daffa Ramadhoni</p>
-    </div>
-  </footer>
-
-  <!-- Back to Top -->
-  <button id="backToTop" aria-label="Kembali ke atas">↑</button>
-
-  <!-- WhatsApp Float -->
-  <a href="https://wa.me/62895801829187" class="whatsapp-float" target="_blank" aria-label="Chat via WhatsApp">
-    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/whatsapp.svg" alt="WA">
-  </a>
+  </div>
 
   <!-- Scripts -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
   <script src="js/main.js"></script>
 </body>
